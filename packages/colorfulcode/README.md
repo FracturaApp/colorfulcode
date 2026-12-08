@@ -27,4 +27,4 @@ tokenize("const answer = 42;", "js"); // [{ start, end, kind, text }, ...]
 
 Each has a React entry next to it (`/react`, `/common/react`, `/web/react`). Optional themes live in `colorfulcode/themes`.
 
-Full documentation, themes, custom themes and benchmarks: https://github.com/Darker-Ink/colorfulcode
+Full documentation, themes, custom themes and benchmarks: https://github.com/FracturaApp/colorfulcode

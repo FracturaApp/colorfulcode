@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Darker-Ink/colorfulcode/actions/workflows/ci.yml"><img src="https://github.com/Darker-Ink/colorfulcode/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/FracturaApp/colorfulcode/actions/workflows/ci.yml"><img src="https://github.com/FracturaApp/colorfulcode/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 <p align="center">

@@ -1,6 +1,6 @@
 {
   "name": "colorfulcode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Fast syntax highlighting for a lot of languages, powered by Rust and WebAssembly",
   "license": "MIT",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Darker-Ink/colorfulcode.git",
+    "url": "git+https://github.com/FracturaApp/colorfulcode.git",
     "directory": "packages/colorfulcode"
   },
   "keywords": [
