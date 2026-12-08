@@ -241,12 +241,15 @@ export function createColorfulcode({ loadSync, defaultSource }) {
     const { ranges, kinds } = tokenizeRanges(code, language);
     const lines = [[]];
     let lineStart = 0;
+    // The next line break at or after the current token, searched for again only once passed: looking from every
+    // token's start would rescan the rest of a long line for each of its tokens.
+    let newline = code.indexOf("\n");
     for (let j = 0; j < ranges.length; j += 3) {
       const kind = kinds[ranges[j + 2]];
       let start = ranges[j];
       const end = ranges[j + 1];
       while (start < end) {
-        const newline = code.indexOf("\n", start);
+        if (newline !== -1 && newline < start) newline = code.indexOf("\n", start);
         const breaks = newline !== -1 && newline < end;
         const pieceEnd = breaks ? newline : end;
         // A `\r` before the line break belongs to neither line.

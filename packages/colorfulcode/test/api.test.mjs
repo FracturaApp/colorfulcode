@@ -16,6 +16,18 @@ test("tokenizeLines gives offsets relative to each line", () => {
   assert.ok(lines[0].every((t) => !t.text.includes("\r")));
 });
 
+test("tokenizeLines stays linear on one very long line", () => {
+  // About 1 MB and 640k tokens on a single line: searching for the next line break from every token made this
+  // take seconds.
+  const line = "var a=1;".repeat(128_000);
+  const started = performance.now();
+  const lines = tokenizeLines(`${line}\n${line}`, "javascript");
+  const elapsed = performance.now() - started;
+  assert.equal(lines.length, 2);
+  assert.equal(lines[1].at(-1).end, line.length);
+  assert.ok(elapsed < 1500, `took ${Math.round(elapsed)} ms`);
+});
+
 test("tokenizeRanges returns flat triples", () => {
   const code = "const é = 'x';";
   const { ranges, kinds } = tokenizeRanges(code, "js");
